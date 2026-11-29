@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172625">
+  <meta name="description" content="Laboratorio interactivo de control adaptativo con Double Dueling DQN. Compara cuatro controladores bajo la misma demanda vehicular.">
+  <title>Semáforos IA | Laboratorio vial</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Semáforos IA</a>
+    <nav aria-label="Principal"><a href="#simulador">Simulador</a><a href="#comparacion">Evaluación</a><a href="#modelo">Modelo</a></nav>
+    <a class="repo" href="https://github.com/andr2116d/semaforos-ia">Ver código</a>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">LABORATORIO VIAL INTERACTIVO</p>
+      <h1 id="title">Un cruce, cuatro formas<br>de mover el tráfico.</h1>
+      <p>Ejecuta el agente de IA y sus referencias bajo las mismas llegadas. Observa cómo cada decisión cambia la cola y la espera.</p>
+    </section>
+
+    <section id="simulador" class="lab" aria-label="Simulador de intersección">
+      <div class="viewport">
+        <header class="viewer-header">
+          <div><span class="eyebrow">VISTA DEL CRUCE</span><h2 id="activeController">Agente DQN</h2></div>
+          <span id="signal" class="signal">Verde</span>
+        </header>
+        <canvas id="road" width="800" height="470" role="img" aria-label="Diagrama del cruce y las colas de cada acceso"></canvas>
+        <div class="viewer-footer"><span id="phaseName">Norte–Sur · recto y derecha</span><span id="phaseTime">0 s de verde</span></div>
+      </div>
+      <div class="console">
+        <h2>Configura el cruce</h2>
+        <form id="configuration">
+          <label for="scenario">Escenario</label>
+          <select id="scenario" name="scenario">
+            <option value="E1">E1 · Valle</option><option value="E2">E2 · Demanda media</option>
+            <option value="E3">E3 · Hora punta</option><option value="E4" selected>E4 · Demanda desbalanceada</option>
+            <option value="E5">E5 · Pico súbito</option>
+          </select>
+          <p id="demand" class="hint"></p>
+          <div class="fields">
+            <div><label for="controller">Controlador</label><select id="controller" name="controller">
+              <option value="dqn">Agente DQN</option><option value="fixed">Tiempo fijo</option>
+              <option value="webster">Webster</option><option value="actuated">Actuado</option>
+            </select></div>
+            <div><label for="seed">Semilla</label><input id="seed" name="seed" type="number" min="0" max="4294967295" value="30000" required></div>
+          </div>
+          <button id="run" class="primary" type="submit" disabled>Ejecutar comparación</button>
+          <p class="feedback" id="message" role="status">Cargando el modelo…</p>
+        </form>
+        <div class="playback">
+          <div class="clock"><label for="seek">Tiempo simulado</label><output id="clock" for="seek">00:00 / 60:00</output></div>
+          <input type="range" id="seek" value="0" min="0" max="3600" step="1" disabled>
+          <div class="play-actions">
+            <button id="play" type="button" disabled>Reproducir</button>
+            <button id="peak" type="button" disabled title="Ir al minuto 30">Ir a 30:00</button>
+            <label for="speed" class="visually-hidden">Velocidad</label>
+            <select id="speed"><option value="5">5×</option><option value="30" selected>30×</option><option value="90">90×</option></select>
+          </div>
+        </div>
+        <dl class="live"><div><dt>En cola ahora</dt><dd><span id="liveQueue">—</span> <small>veh</small></dd></div><div><dt>Salidas acumuladas</dt><dd><span id="liveDeparted">—</span> <small>veh</small></dd></div></dl>
+      </div>
+    </section>
+
+    <section id="comparacion" class="section">
+      <header class="section-header">
+        <div><p class="eyebrow">COMPARACIÓN PAREADA</p><h2>Qué ocurrió en esta hora</h2><p id="comparisonLabel">El mismo flujo de llegadas para los cuatro controladores.</p></div>
+        <button id="download" type="button" disabled>Descargar CSV del episodio</button>
+      </header>
+      <div class="chart">
+        <div class="chart-top"><h3>Cola total a lo largo del episodio</h3><div id="legend" class="legend"></div></div>
+        <canvas id="history" width="1050" height="310" role="img" aria-label="Gráfico temporal de colas por controlador"></canvas>
+      </div>
+      <div class="table-wrap"><table>
+        <caption>Promedios desde el minuto 5. La cola residual corresponde al final del episodio.</caption>
+        <thead><tr><th scope="col">Controlador</th><th scope="col">Cola media (veh)</th><th scope="col">Espera media (s)</th><th scope="col">Salidas (veh/h)</th><th scope="col">Cola residual (veh)</th></tr></thead>
+        <tbody id="pairRows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="modelo" class="section model-section">
+      <header class="section-header"><div><p class="eyebrow">INSPECCIÓN DEL AGENTE</p><h2>Cómo elige la fase</h2><p>La red estima el valor de cada fase cada cinco segundos. La máscara limita las fases disponibles según el tiempo de verde.</p></div></header>
+      <div class="model-grid">
+        <article class="model-card"><h3>Movimientos por acceso</h3><p>Colas al segundo mostrado en el simulador.</p>
+          <div class="table-wrap"><table><thead><tr><th scope="col">Acceso</th><th scope="col">Izquierda</th><th scope="col">Recto</th><th scope="col">Derecha</th></tr></thead><tbody id="queueRows"></tbody></table></div>
+        </article>
+        <article class="model-card"><h3>Decisión del controlador</h3><p id="action">Ejecuta un episodio para inspeccionar sus decisiones.</p><dl id="qValues" class="q-list"></dl></article>
+      </div>
+    </section>
+
+    <section id="resultados" class="section">
+      <header class="section-header"><div><p class="eyebrow">PRUEBA CONGELADA</p><h2>Resultados en cinco escenarios</h2><p id="benchmarkLabel">Cargando resultados de la evaluación…</p></div><a class="button-link" id="dataDownload" href="evaluation.json" download>Descargar evaluación JSON</a></header>
+      <div class="table-wrap"><table><caption>Cola media en vehículos, redondeada a una décima. El mejor promedio de cada escenario aparece en negrita.</caption>
+        <thead><tr><th scope="col">Escenario</th><th scope="col">DQN</th><th scope="col">Fijo</th><th scope="col">Webster</th><th scope="col">Actuado</th></tr></thead><tbody id="benchRows"></tbody>
+      </table></div>
+      <p class="method">Simulación sintética de una intersección aislada. La vista del cruce representa colas por acceso. La espera media incluye a los vehículos atendidos durante la ventana de medición.</p>
+      <details class="video"><summary>Video de contexto del tráfico (opcional)</summary><p>Reproduce un video local para presentar la intersección que motivó el trabajo. El archivo permanece en este navegador y la demanda del simulador sigue siendo sintética.</p><label for="videoFile">Seleccionar video de contexto</label><input id="videoFile" type="file" accept="video/*"><video id="trafficVideo" controls playsinline hidden></video><p id="videoStatus" role="status"></p></details>
+    </section>
+  </main>
+  <footer class="footer"><span>Semáforos IA · UPAO</span><span>Proyecto de Inteligencia Artificial</span></footer>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

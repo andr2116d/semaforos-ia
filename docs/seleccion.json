@@ -1,0 +1,23 @@
+{
+  "selected": 2149,
+  "candidates": [
+    {
+      "seed": 2026,
+      "episode": 770,
+      "validationQueue": 42.532242424242426,
+      "seconds": 132.953862542
+    },
+    {
+      "seed": 2149,
+      "episode": 910,
+      "validationQueue": 36.74972727272727,
+      "seconds": 149.781843583
+    },
+    {
+      "seed": 9341,
+      "episode": 980,
+      "validationQueue": 41.44233333333334,
+      "seconds": 150.41297724999998
+    }
+  ]
+}

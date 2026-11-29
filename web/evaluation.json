@@ -1,0 +1,428 @@
+{
+  "node": "v24.21.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "model": {
+    "seed": 2149,
+    "episode": 910,
+    "episodes": 1000,
+    "validationQueue": 36.74972727272727
+  },
+  "n": 30,
+  "episodes": 600,
+  "elapsed": 0.455727084,
+  "invalidActions": 0,
+  "conservationChecks": 600,
+  "inference": {
+    "samples": 5000,
+    "medianMs": 0.002375000000029104,
+    "p95Ms": 0.002583000000015545
+  },
+  "scenarios": {
+    "E1": {
+      "values": {
+        "dqn": {
+          "meanQueue": 9.479434343434345,
+          "meanWait": 28.22314642633302,
+          "departuresPerHour": 1208.7636363636366,
+          "residual": 9.233333333333333,
+          "maxQueue": 23.833333333333332,
+          "arrived": 1207.7666666666667,
+          "departed": 1198.5333333333333,
+          "switches": 145,
+          "return": -11.255444444444441,
+          "exposure": 28.2234087333942
+        },
+        "fixed": {
+          "meanQueue": 15.027666666666667,
+          "meanWait": 44.71382661396706,
+          "departuresPerHour": 1208.690909090909,
+          "residual": 21.733333333333334,
+          "maxQueue": 32.2,
+          "arrived": 1207.7666666666667,
+          "departed": 1186.0333333333333,
+          "switches": 120,
+          "return": -17.816466666666667,
+          "exposure": 44.72379323596255
+        },
+        "webster": {
+          "meanQueue": 10.474818181818183,
+          "meanWait": 31.125982866595233,
+          "departuresPerHour": 1208.0363636363638,
+          "residual": 13.833333333333334,
+          "maxQueue": 24.366666666666667,
+          "arrived": 1207.7666666666667,
+          "departed": 1193.9333333333334,
+          "switches": 240,
+          "return": -12.418644444444444,
+          "exposure": 31.15348199186701
+        },
+        "actuated": {
+          "meanQueue": 7.6428383838383835,
+          "meanWait": 22.730650021941276,
+          "departuresPerHour": 1208.3272727272727,
+          "residual": 7.933333333333334,
+          "maxQueue": 20.566666666666666,
+          "arrived": 1207.7666666666667,
+          "departed": 1199.8333333333333,
+          "switches": 232.3,
+          "return": -9.095333333333336,
+          "exposure": 22.74093051572716
+        }
+      },
+      "differences": {
+        "fixed": {
+          "difference": 5.548232323232324,
+          "ci95": [
+            5.32963994340927,
+            5.766824703055378
+          ],
+          "wins": 30,
+          "relative": 36.92011838097947
+        },
+        "webster": {
+          "difference": 0.9953838383838388,
+          "ci95": [
+            0.6932008295811076,
+            1.29756684718657
+          ],
+          "wins": 27,
+          "relative": 9.50263595134845
+        },
+        "actuated": {
+          "difference": -1.83659595959596,
+          "ci95": [
+            -1.978187721416139,
+            -1.695004197775781
+          ],
+          "wins": 0,
+          "relative": -24.030286489894156
+        }
+      }
+    },
+    "E2": {
+      "values": {
+        "dqn": {
+          "meanQueue": 18.62853535353536,
+          "meanWait": 30.56582396087817,
+          "departuresPerHour": 2194.8000000000006,
+          "residual": 18.1,
+          "maxQueue": 38.56666666666667,
+          "arrived": 2194,
+          "departed": 2175.9,
+          "switches": 177.96666666666667,
+          "return": -22.03806666666668,
+          "exposure": 30.559306847703827
+        },
+        "fixed": {
+          "meanQueue": 94.64562626262622,
+          "meanWait": 149.31697916779368,
+          "departuresPerHour": 2077.1636363636367,
+          "residual": 155.03333333333333,
+          "maxQueue": 161.2,
+          "arrived": 2194,
+          "departed": 2038.9666666666667,
+          "switches": 120,
+          "return": -106.94801111111114,
+          "exposure": 154.84518500200093
+        },
+        "webster": {
+          "meanQueue": 26.155989898989894,
+          "meanWait": 42.76245070304875,
+          "departuresPerHour": 2180.909090909091,
+          "residual": 32,
+          "maxQueue": 49.4,
+          "arrived": 2194,
+          "departed": 2162,
+          "switches": 180,
+          "return": -30.663300000000007,
+          "exposure": 42.85449468911698
+        },
+        "actuated": {
+          "meanQueue": 20.355909090909098,
+          "meanWait": 33.3562512259938,
+          "departuresPerHour": 2196.3636363636356,
+          "residual": 19.366666666666667,
+          "maxQueue": 40.233333333333334,
+          "arrived": 2194,
+          "departed": 2174.633333333333,
+          "switches": 172.03333333333333,
+          "return": -24.10142222222223,
+          "exposure": 33.38678238017859
+        }
+      },
+      "differences": {
+        "fixed": {
+          "difference": 76.01709090909091,
+          "ci95": [
+            69.79150610282576,
+            82.24267571535606
+          ],
+          "wins": 30,
+          "relative": 80.3175951291778
+        },
+        "webster": {
+          "difference": 7.527454545454546,
+          "ci95": [
+            6.6189589760812275,
+            8.435950114827865
+          ],
+          "wins": 30,
+          "relative": 28.77908492289655
+        },
+        "actuated": {
+          "difference": 1.7273737373737368,
+          "ci95": [
+            1.4765943199370437,
+            1.9781531548104299
+          ],
+          "wins": 30,
+          "relative": 8.485858969301342
+        }
+      }
+    },
+    "E3": {
+      "values": {
+        "dqn": {
+          "meanQueue": 87.30668686868684,
+          "meanWait": 91.74977116567864,
+          "departuresPerHour": 3338.5454545454545,
+          "residual": 96.5,
+          "maxQueue": 128.43333333333334,
+          "arrived": 3392.7,
+          "departed": 3296.2,
+          "switches": 111.3,
+          "return": -99.34943333333332,
+          "exposure": 92.56927482430247
+        },
+        "fixed": {
+          "meanQueue": 530.2646868686868,
+          "meanWait": 471.0885635875172,
+          "departuresPerHour": 2460.254545454545,
+          "residual": 964.2,
+          "maxQueue": 964.2,
+          "arrived": 3392.7,
+          "departed": 2428.5,
+          "switches": 120,
+          "return": -505.2189333333333,
+          "exposure": 562.6381833956688
+        },
+        "webster": {
+          "meanQueue": 97.30041414141415,
+          "meanWait": 102.41705686946935,
+          "departuresPerHour": 3329.6,
+          "residual": 119.26666666666667,
+          "maxQueue": 139.5,
+          "arrived": 3392.7,
+          "departed": 3273.4333333333334,
+          "switches": 80,
+          "return": -111.95547777777777,
+          "exposure": 103.15417602841522
+        },
+        "actuated": {
+          "meanQueue": 82.49019191919193,
+          "meanWait": 87.15004643295303,
+          "departuresPerHour": 3348.5454545454545,
+          "residual": 92.9,
+          "maxQueue": 127,
+          "arrived": 3392.7,
+          "departed": 3299.8,
+          "switches": 85.66666666666667,
+          "return": -94.50547777777777,
+          "exposure": 87.42881686417302
+        }
+      },
+      "differences": {
+        "fixed": {
+          "difference": 442.95799999999997,
+          "ci95": [
+            432.7537335417745,
+            453.1622664582254
+          ],
+          "wins": 30,
+          "relative": 83.53526285443421
+        },
+        "webster": {
+          "difference": 9.993727272727275,
+          "ci95": [
+            7.221220114048717,
+            12.766234431405834
+          ],
+          "wins": 28,
+          "relative": 10.271001784434983
+        },
+        "actuated": {
+          "difference": -4.816494949494948,
+          "ci95": [
+            -6.858636890338476,
+            -2.7743530086514205
+          ],
+          "wins": 5,
+          "relative": -5.8388698552347
+        }
+      }
+    },
+    "E4": {
+      "values": {
+        "dqn": {
+          "meanQueue": 20.571747474747472,
+          "meanWait": 31.565751062493838,
+          "departuresPerHour": 2349.0545454545454,
+          "residual": 19.566666666666666,
+          "maxQueue": 41.2,
+          "arrived": 2347.266666666667,
+          "departed": 2327.7,
+          "switches": 178.03333333333333,
+          "return": -24.271311111111114,
+          "exposure": 31.542912605861027
+        },
+        "fixed": {
+          "meanQueue": 239.02992929292927,
+          "meanWait": 287.7901385901366,
+          "departuresPerHour": 1942.290909090909,
+          "residual": 431.1333333333333,
+          "maxQueue": 431.2,
+          "arrived": 2347.266666666667,
+          "departed": 1916.1333333333334,
+          "switches": 120,
+          "return": -266.4459666666666,
+          "exposure": 366.49826446683596
+        },
+        "webster": {
+          "meanQueue": 31.409555555555553,
+          "meanWait": 47.990890890408146,
+          "departuresPerHour": 2328.8363636363633,
+          "residual": 39.266666666666666,
+          "maxQueue": 57.8,
+          "arrived": 2347.266666666667,
+          "departed": 2308,
+          "switches": 160,
+          "return": -36.61907777777779,
+          "exposure": 48.103895643466636
+        },
+        "actuated": {
+          "meanQueue": 22.184787878787876,
+          "meanWait": 34.002377826378435,
+          "departuresPerHour": 2348.872727272728,
+          "residual": 21.766666666666666,
+          "maxQueue": 44.7,
+          "arrived": 2347.266666666667,
+          "departed": 2325.5,
+          "switches": 159.5,
+          "return": -26.278200000000002,
+          "exposure": 34.01052652945485
+        }
+      },
+      "differences": {
+        "fixed": {
+          "difference": 218.45818181818174,
+          "ci95": [
+            211.2752134850585,
+            225.641150151305
+          ],
+          "wins": 30,
+          "relative": 91.39365202692377
+        },
+        "webster": {
+          "difference": 10.837808080808081,
+          "ci95": [
+            9.242079039667825,
+            12.433537121948337
+          ],
+          "wins": 30,
+          "relative": 34.5048119564721
+        },
+        "actuated": {
+          "difference": 1.6130404040404038,
+          "ci95": [
+            1.3330656941069179,
+            1.8930151139738898
+          ],
+          "wins": 29,
+          "relative": 7.2709300303147035
+        }
+      }
+    },
+    "E5": {
+      "values": {
+        "dqn": {
+          "meanQueue": 130.8229090909091,
+          "meanWait": 109.06228909437843,
+          "departuresPerHour": 2740.2545454545457,
+          "residual": 449.1,
+          "maxQueue": 452.1333333333333,
+          "arrived": 3097.366666666667,
+          "departed": 2648.266666666667,
+          "switches": 128.76666666666668,
+          "return": -145.08410000000003,
+          "exposure": 146.31839676991893
+        },
+        "fixed": {
+          "meanQueue": 258.9876767676768,
+          "meanWait": 203.81543569513607,
+          "departuresPerHour": 2305.163636363636,
+          "residual": 868.1333333333333,
+          "maxQueue": 868.1333333333333,
+          "arrived": 3097.366666666667,
+          "departed": 2229.233333333333,
+          "switches": 120,
+          "return": -262.0099333333333,
+          "exposure": 289.9038643942799
+        },
+        "webster": {
+          "meanQueue": 251.81172727272735,
+          "meanWait": 197.14045897257364,
+          "departuresPerHour": 2304.8,
+          "residual": 853.0666666666667,
+          "maxQueue": 853.8,
+          "arrived": 3097.366666666667,
+          "departed": 2244.3,
+          "switches": 205,
+          "return": -254.81475555555556,
+          "exposure": 281.86508490908693
+        },
+        "actuated": {
+          "meanQueue": 142.3172929292929,
+          "meanWait": 142.9359763464005,
+          "departuresPerHour": 2736.1454545454544,
+          "residual": 454.8,
+          "maxQueue": 458.6333333333333,
+          "arrived": 3097.366666666667,
+          "departed": 2642.5666666666666,
+          "switches": 140.83333333333334,
+          "return": -157.80738888888894,
+          "exposure": 159.20807996488205
+        }
+      },
+      "differences": {
+        "fixed": {
+          "difference": 128.16476767676767,
+          "ci95": [
+            124.98733080988444,
+            131.3422045436509
+          ],
+          "wins": 30,
+          "relative": 49.486820869757835
+        },
+        "webster": {
+          "difference": 120.98881818181822,
+          "ci95": [
+            117.97643170812341,
+            124.00120465551302
+          ],
+          "wins": 30,
+          "relative": 48.04733262116105
+        },
+        "actuated": {
+          "difference": 11.494383838383843,
+          "ci95": [
+            9.218987834060453,
+            13.769779842707234
+          ],
+          "wins": 30,
+          "relative": 8.076589711479803
+        }
+      }
+    }
+  }
+}
