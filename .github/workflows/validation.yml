@@ -7,33 +7,10 @@ on:
 permissions:
   contents: read
 jobs:
-  importar:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Incorporar las fuentes del proyecto
-        run: |
-          if [ ! -f codigo-semaforos.zip ]; then exit 0; fi
-          unzip -o codigo-semaforos.zip
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add .nojekyll .gitignore README.md docs package.json scripts tests web
-          git rm codigo-semaforos.zip
-          git commit -m 'Publica documentación, motor, modelo y pruebas'
-          git push origin HEAD:main
   verificacion:
-    needs: importar
-    if: always() && (needs.importar.result == 'success' || needs.importar.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'push' && 'main' || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
