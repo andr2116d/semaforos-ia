@@ -1,0 +1,47 @@
+name: Ejecución y pruebas
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  importar:
+    if: github.event_name == 'push' && github.event.head_commit.message == 'Instala el código y la verificación automatizada'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Incorporar las fuentes del proyecto
+        run: |
+          unzip -o codigo-semaforos.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .nojekyll .gitignore README.md docs package.json scripts tests web
+          git rm codigo-semaforos.zip
+          git commit -m 'Publica documentación, motor, modelo y pruebas'
+          git push origin HEAD:main
+  verificacion:
+    needs: importar
+    if: always() && (needs.importar.result == 'success' || needs.importar.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && 'main' || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run evaluate
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluacion-pareada
+          path: |
+            web/evaluation.json
+            docs/evaluacion.csv
